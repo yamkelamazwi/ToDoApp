@@ -1,48 +1,526 @@
-body {
-  background-color: #f4f4f4;
-  font-family: Arial, sans-sarif;
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
+:root {
+  --white: #ffffff;
+  --light-grey: #e2e8f0;
+  --dark-grey: #080d1c;
+
+  --primary: #6366f1;
+  --secondary: #3b82f6;
+  --accent: #a855f7;
+
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.15);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --border-radius: 20px;
+}
+
+/* ========================================
+   RESET
+======================================== */
+
+*,
+*::before,
+*::after {
   margin: 0;
-  padding: 20px;
-}
-
-.card {
-  background-color: white;
-  width: 250px;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-#product-image {
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-  border-radius: 5px;
-}
-
-.add-to-cart {
-  background-color: #007bff;
-  color: white;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.add-to-cart:hover {
-  background-color: #0056b3;
-}
-
-#card {
-  background-color: #ffffff;
-  padding: 20px;
-  margin-top: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-#cart-items {
-  list-style: none;
   padding: 0;
-  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  color: var(--text-primary);
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(99, 102, 241, 0.3),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(168, 85, 247, 0.2),
+      transparent 40%
+    ),
+    var(--dark-grey);
+
+  background-attachment: fixed;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px 16px;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+h1 {
+  color: var(--white);
+
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 700;
+
+  text-align: center;
+  letter-spacing: -1px;
+
+  margin-bottom: 30px;
+
+  text-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ========================================
+   GLASS APP CONTAINER
+======================================== */
+
+.todo-app {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 420px;
+
+  height: 500px;
+  max-height: 75dvh;
+
+  padding: 24px;
+
+  background: var(--glass-bg);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+  cursor: pointer;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 18px;
+  margin: 5px 0;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  color: var(--white);
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+
+  border: none;
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 15px rgba(99, 102, 241, 0.3);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ========================================
+   LARGE BUTTON
+======================================== */
+
+.large-btn {
+  width: 100%;
+
+  font-size: 1rem;
+
+  align-self: center;
+
+  padding: 15px 20px;
+}
+
+/* ========================================
+   TASK FORM
+======================================== */
+
+.task-form {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  width: calc(100% - 24px);
+  max-width: 380px;
+
+  height: auto;
+  max-height: calc(100% - 24px);
+
+  padding: 24px;
+
+  overflow-y: auto;
+
+  background: rgba(15, 23, 42, 0.96);
+
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5);
+
+  z-index: 10;
+}
+
+/* ========================================
+   FORM HEADER
+======================================== */
+
+.task-form-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-task-form-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.close-task-form-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.close-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========================================
+   FORM BODY
+======================================== */
+
+.task-form-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.task-form-label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  color: var(--light-grey);
+}
+
+/* ========================================
+   INPUT FIELDS
+======================================== */
+
+#title-input,
+#date-input,
+#description-input {
+  display: block;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 14px;
+  margin-bottom: 18px;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+
+  color: var(--white);
+
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#title-input:focus,
+#date-input:focus,
+#description-input:focus {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+#description-input {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* ========================================
+   FORM FOOTER
+======================================== */
+
+.task-form-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* ========================================
+   TASK CONTAINER
+======================================== */
+
+#tasks-container {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 5px;
+}
+
+/* ========================================
+   INDIVIDUAL TASK CARDS
+======================================== */
+
+.task {
+  margin: 10px 0;
+  padding: 16px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+
+  overflow-wrap: anywhere;
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.1);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.task:hover {
+  background: rgba(255, 255, 255, 0.1);
+
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ========================================
+   TASK BUTTONS
+======================================== */
+
+.task .btn {
+  width: auto;
+  min-width: 75px;
+
+  padding: 10px 14px;
+  margin: 10px 6px 0 0;
+
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   CONFIRMATION DIALOG
+======================================== */
+
+#confirm-close-dialog {
+  width: calc(100% - 32px);
+  max-width: 350px;
+
+  padding: 24px;
+  margin: auto;
+
+  color: var(--white);
+
+  background: #141b30;
+
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#confirm-close-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.confirm-close-dialog-btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.confirm-close-dialog-btn-container .btn {
+  width: auto;
+  flex: 1;
+}
+
+.discard-message-text {
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+======================================== */
+
+#tasks-container::-webkit-scrollbar,
+.task-form::-webkit-scrollbar {
+  width: 5px;
+}
+
+#tasks-container::-webkit-scrollbar-thumb,
+.task-form::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.5);
+  border-radius: 10px;
+}
+
+/* ========================================
+   HIDDEN ELEMENTS
+======================================== */
+
+.hidden {
+  display: none !important;
+}
+
+/* ========================================
+   TABLET AND DESKTOP
+======================================== */
+
+@media (min-width: 576px) {
+
+  .todo-app {
+    max-width: 480px;
+    height: 550px;
+    padding: 30px;
+  }
+
+  .task-form {
+    max-width: 420px;
+    padding: 30px;
+  }
+
+  .task-form-label {
+    font-size: 1rem;
+  }
+
+  .task:hover {
+    transform: translateY(-3px);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+      0 8px 25px rgba(99, 102, 241, 0.45);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
